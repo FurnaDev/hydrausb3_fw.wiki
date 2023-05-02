@@ -59,19 +59,20 @@ make clean all
 ### Flash and use hydrausb3_fw example
 1. On HydraUSB3 (disconnect any cable/power supply) and add a Jumper on `Flash Mode P3`
 1. Connect “USB A Male to USB A male cable” to HydraUSB3 then the other side to PC(USB2 or USB3 port)
-1. The PC shall detect the WCH CH569W Bootloader (enumeration with USB2 HS)
+1. The PC shall detect an unknown device (enumeration with USB2 HS) for 10seconds only
    * Download & Execute [Zadig](https://github.com/pbatard/libwdi/releases/latest)
      * Create a new device (Device → Create New Device) "WinChipHead bootloader (WinUSB device)" with Zadig for the `USB PID 4348 VID 55E0` using WinUSB driver
-	   * This will install a device that will use WinUSB driver and a folder in your home direcotry named "usb_driver" containing the files used during the installation of the device (you can re-use this on other computer if you wish).
+	   * This will install a device that uses WinUSB driver and a folder named "usb_driver" in your home direcotry containing the files used during the installation of the device (you cannot re-use this on other computer).
        * Note after 10s of inactivity the bootloader exit and run the program
-         * You can just reset the board to re-enter in bootloader by pressing(1s) & releasing `3V3 DISABLE` button(at left of USB3 connector)
-         * You can check it is well recognized with windows `PowerShell` with command `Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB\\VID_4348' } | Format-List` which shall find `HardwareID                  : {USB\VID_4348&PID_55E0&REV_2700, USB\VID_4348&PID_55E0}
-Manufacturer                : WinChipHead
-PNPClass                    : USBDevice
-Present                     : True
-Service                     : WinUSB`
+         * You can just reset the board to re-enter in bootloader by pressing(1s) & releasing `3V3 DISABLE` button(at left of USB3 connector) while a Jumper is on `Flash Mode P3`
+         * During the 10 seconds where the bootloader is active, you can check it is well recognized with windows `PowerShell` with command `Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB\\VID_4348' } | Format-List` which shall find 
+`HardwareID                  : {USB\VID_4348&PID_55E0&REV_2700, USB\VID_4348&PID_55E0}
+ Manufacturer                : WinChipHead
+ PNPClass                    : USBDevice
+ Present                     : True
+ Service                     : WinUSB`
    * Note after 10s of inactivity the bootloader exit and run the program
-     * You can just reset the board to re-enter in bootloader by pressing(1s) & releasing `3V3 DISABLE` button(at left of USB3 connector)
+     * You can just reset the board to re-enter in bootloader by pressing(1s) & releasing `3V3 DISABLE` button(at left of USB3 connector) while a Jumper is on `Flash Mode P3`
 1. Launch(quickly to avoid 10s timeout) `wch-ch56x-isp` to flash(and verify) the hydrausb3_fw example (here `HydraUSB3_Blink_ULED`)
    * `./wch-ch56x-isp -v flash ~/hydrausb3_fw/HydraUSB3_Blink_ULED/obj/HydraUSB3_Blink_ULED.bin`
 1. On HydraUSB3 Remove the Jumper on `Flash Mode P3`
