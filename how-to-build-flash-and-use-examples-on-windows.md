@@ -60,12 +60,12 @@ make clean all
 1. On HydraUSB3 (disconnect any cable/power supply) and add a Jumper on `Flash Mode P3`
 1. Connect “USB A Male to USB A male cable” to HydraUSB3 then the other side to PC(USB2 or USB3 port)
 1. The PC shall detect the WCH CH569W Bootloader (enumeration with USB2 HS)
-   * Download & Execute [Zadig 2.7](https://github.com/pbatard/libwdi/releases/download/v1.4.1/zadig-2.7.exe)
-     * Install driver "WinUSB" with Zadig for the `USB ID 4348 55E0`
+   * Download & Execute [Zadig](https://github.com/pbatard/libwdi/releases/latest)
+     * Create a new device (Device → Create New Device) "WinChipHead bootloader (WinUSB device)" with Zadig for the `USB PID 4348 VID 55E0` using WinUSB driver
+	   * This will install a device that will use WinUSB driver and a folder in your home direcotry named "usb_driver" containing the files used during the installation of the device (you can re-use this on other computer if you wish).
        * Note after 10s of inactivity the bootloader exit and run the program
          * You can just reset the board to re-enter in bootloader by pressing(1s) & releasing `3V3 DISABLE` button(at left of USB3 connector)
-         * During Install with Zadig it is advised to reboot the bootloader (by pressing(1s) & releasing `3V3 DISABLE` button at left of USB3 connector) each 5s until the Zadig driver install is done else it will fail if it does not detect the board in bootloader mode
-   * You can check it is well recognized with windows `PowerShell` with command `Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB\\VID_4348' } | Format-List` which shall find `HardwareID                  : {USB\VID_4348&PID_55E0&REV_2700, USB\VID_4348&PID_55E0}
+         * You can check it is well recognized with windows `PowerShell` with command `Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB\\VID_4348' } | Format-List` which shall find `HardwareID                  : {USB\VID_4348&PID_55E0&REV_2700, USB\VID_4348&PID_55E0}
 Manufacturer                : WinChipHead
 PNPClass                    : USBDevice
 Present                     : True
