@@ -63,7 +63,7 @@ make clean all
    * Download & Execute [Zadig](https://github.com/pbatard/libwdi/releases/latest) (don't worry if the "Unknown Device" disappears and a new HYDRA USB3.0 appears)
      * In Zadig create a new device (Device → Create New Device) "WinChipHead bootloader (WinUSB device)" for the `USB PID 4348 VID 55E0` using WinUSB driver
 	   * This will install a device that uses WinUSB driver and a folder named "usb_driver" in your home direcotry containing the files used during the installation of the device (you cannot re-use this on other computer).
-       * Note after 10s of inactivity the bootloader exit and run the program
+       * Note when the board is first powered on or reset with a Jumper on `Flash Mode P3` after 10s of inactivity the bootloader exit and run the program; anyway if you run commands in bootloader mode (i.e. you flash a firmware)the board will remain in bootloader mode until you explicetely reset it
          * You can just reset the board to re-enter in bootloader by pressing(1s) & releasing `3V3 DISABLE` button(at left of USB3 connector) while a Jumper is on `Flash Mode P3`
          * During the 10 seconds where the bootloader is active, you can check it is well recognized with windows `PowerShell` with command ```Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB\\VID_4348' } | Format-List``` which shall find
 ```
@@ -73,9 +73,9 @@ make clean all
 		Present                     : True
 		Service                     : WinUSB
 ```
-4. Launch(quickly to avoid 10s timeout) `wch-ch56x-isp` to flash(and verify) the hydrausb3_fw example (here `HydraUSB3_Blink_ULED`)
+4. Launch(quickly to avoid 10s timeout) `wch-ch56x-isp` to flash and verify the hydrausb3_fw example (here `HydraUSB3_Blink_ULED`)
    * `./wch-ch56x-isp -v flash ~/hydrausb3_fw/HydraUSB3_Blink_ULED/obj/HydraUSB3_Blink_ULED.bin`
 5. On HydraUSB3 Remove the Jumper on `Flash Mode P3`
 6. On HydraUSB3 Press(1s) & Release the `3V3 DISABLE` button(at left of USB3 connector) to reset the board
-* The HydraUSB3 board shall execute the HydraUSB3_Blink_ULED firmware example by blinking the ULED
+  * The HydraUSB3 board shall execute the HydraUSB3_Blink_ULED firmware example by blinking the ULED
   * Note: If you press UBTN the ULED blink very fast
