@@ -76,6 +76,6 @@ make clean all
 4. To avoid the 10s timeout, quickly launch `wch-ch56x-isp` to flash and verify the hydrausb3_fw example (here `HydraUSB3_Blink_ULED`)
    * `./wch-ch56x-isp -v flash ~/hydrausb3_fw/HydraUSB3_Blink_ULED/obj/HydraUSB3_Blink_ULED.bin`
 1. On HydraUSB3 Remove the Jumper on `Flash Mode P3`
-1. On HydraUSB3 Press(1s) & Release the `3V3 DISABLE` button(at left of USB3 connector) to reset the board
+1. On HydraUSB3 Press(1s) & Release the `3V3 DISABLE` button (at left of USB3 connector) to reset the board
   * The HydraUSB3 board shall execute the HydraUSB3_Blink_ULED firmware example by blinking the ULED
   * Note: If you press UBTN the ULED blink very fast
