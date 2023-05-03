@@ -57,8 +57,8 @@ cd wch-ch56x-isp
 make clean all
 ```
 ### Flash and use hydrausb3_fw example
-1. On HydraUSB3 (disconnect any cable/power supply) and add a Jumper on `Flash Mode P3` 
-2 Connect “USB A Male to USB A male cable” to HydraUSB3 then the other side to PC(USB2 or USB3 port)
+1. On HydraUSB3 (disconnect any cable/power supply) and add a Jumper on `Flash Mode P3`
+2. Connect “USB A Male to USB A male cable” to HydraUSB3 then the other side to PC(USB2 or USB3 port)
 3. The PC shall detect an "Unknown Device" (enumeration with USB2 HS) for 10seconds only
    * Download & Execute [Zadig](https://github.com/pbatard/libwdi/releases/latest) (don't worry if the "Unknown Device" disappears and a new HYDRA USB3.0 appears)
      * In Zadig create a new device (Device → Create New Device) "WinChipHead bootloader (WinUSB device)" for the `USB PID 4348 VID 55E0` using WinUSB driver
