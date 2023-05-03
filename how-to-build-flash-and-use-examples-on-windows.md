@@ -65,9 +65,7 @@ make clean all
 	   * This will install a device that uses WinUSB driver and a folder named "usb_driver" in your home direcotry containing the files used during the installation of the device (you cannot re-use this on other computer).
        * Note after 10s of inactivity the bootloader exit and run the program
          * You can just reset the board to re-enter in bootloader by pressing(1s) & releasing `3V3 DISABLE` button(at left of USB3 connector) while a Jumper is on `Flash Mode P3`
-         * During the 10 seconds where the bootloader is active, you can check it is well recognized with windows `PowerShell` with command 
-```		Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB\\VID_4348' } | Format-List```
-		which shall find 
+         * During the 10 seconds where the bootloader is active, you can check it is well recognized with windows `PowerShell` with command ```Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB\\VID_4348' } | Format-List``` which shall find
 ```
 		HardwareID                  : {USB\VID_4348&PID_55E0&REV_2700, USB\VID_4348&PID_55E0}
 		Manufacturer                : WinChipHead
